@@ -28,8 +28,14 @@ app.use((_, res) => {
   res.status(404).json({ message: "Route not found." });
 });
 
-const PORT = process.env.PORT || 4000;
-app.listen(PORT, () => {
-  console.log(`✅  e-RINDE API running on http://localhost:${PORT}`);
-  console.log(`   Health check: http://localhost:${PORT}/health`);
-});
+// Export for Vercel serverless
+export default app;
+
+// Only start a local server outside of Vercel
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 4000;
+  app.listen(PORT, () => {
+    console.log(`✅  e-RINDE API running on http://localhost:${PORT}`);
+    console.log(`   Health check: http://localhost:${PORT}/health`);
+  });
+}
